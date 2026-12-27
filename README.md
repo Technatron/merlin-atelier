@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# merlin-atelier
-high fashion online retail store
-=======
 # merlin-atelier
 high fashion online retail store
 
@@ -43,7 +39,15 @@ npm run db:push
 
 This creates all tables in your Neon database. For incremental schema changes, use `db:generate` + `db:migrate` instead.
 
-### 4. Run the dev server
+### 4. Seed the database
+
+```bash
+node src/db/seed.js
+```
+
+This creates categories and products from the seed script.
+
+### 5. Run the dev server
 
 ```bash
 npm run dev
@@ -60,32 +64,35 @@ src/
 │   │   ├── sign-in/page.tsx    # Sign-in page
 │   │   └── sign-up/page.tsx    # Sign-up page
 │   ├── api/auth/[...all]/route.ts  # Better Auth route handler
+│   ├── homepage/
+│   ├── products/
+│   │   └── [slug]/page.tsx     # Product detail page with dynamic routes
 │   ├── layout.tsx
-│   └── page.tsx
+│   └── page.tsx                 # Homepage with featured products
 ├── db/
-│   ├── index.ts                # Drizzle client (Neon HTTP driver)
+│   ├── index.ts                 # pg Pool client
+│   ├── products.ts              # Database query layer for products
 │   └── schema/
-│       ├── auth.ts             # Better Auth tables (user, session, account, verification)
-│       ├── ecommerce.ts        # Store tables (product, category, cart, order, variants)
-│       └── index.ts            # Schema barrel export
+│       ├── auth.ts              # Better Auth tables (user, session, account, verification)
+│       └── ecommerce.ts         # v1 minimal schema: product, category
 ├── lib/
 │   └── auth/
-│       ├── index.ts            # Better Auth server instance
-│       ├── client.ts           # Better Auth React client
-│       └── server.ts           # getSession / requireSession helpers
-└── middleware.ts               # Route protection (example commented out)
+│       ├── index.ts             # Better Auth server instance
+│       ├── client.ts            # Better Auth React client
+│       └── server.ts            # getSession / requireSession helpers
+├── data/
+│   └── products.ts              # Data mapping layer (snake_case → camelCase)
+├── components/
+│   └── ProductCard.tsx          # Fixed: includes Link to product detail page
+└── middleware.ts                # Route protection (example commented out)
 ```
 
 ## Database Schema
 
-Auth tables follow [Better Auth's required structure](https://www.better-auth.com/docs/concepts/database). Commerce tables include:
+Auth tables follow [Better Auth's required structure](https://www.better-auth.com/docs/concepts/database). Commerce tables v1 minimal schema:
 
-- `category` — hierarchical product categories
-- `product` — products with pricing, inventory, images, tags
-- `product_variant` — size/color/etc. variants with per-variant pricing and stock
-- `cart` / `cart_item` — per-user or per-guest carts
-- `order` / `order_item` — orders with status tracking, addresses, totals
-- `order_status` enum — pending → confirmed → processing → shipped → delivered, plus cancelled/refunded
+- `category` — product categories with name, slug, description, image
+- `product` — products with pricing, inventory, images, category_id
 
 ## Available Scripts
 
@@ -99,10 +106,9 @@ Auth tables follow [Better Auth's required structure](https://www.better-auth.co
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:studio` | Open Drizzle Studio |
 
-## Next Steps
+## Key Implementation Notes
 
-- Enable social providers in `src/lib/auth/index.ts` (GitHub/Google stubs are ready to uncomment)
-- Build out product listing/detail pages using the schema in `src/db/schema/ecommerce.ts`
-- Add cart logic and checkout flow
-- Configure `src/middleware.ts` to protect account/checkout routes
->>>>>>> 5f09124 (f(6): replace mock product data with PostgreSQL + Drizzle ORM)
+- **PostgreSQL Connection:** Uses `pg` Pool directly with raw SQL queries (Neon serverless driver compatible)
+- **Data Flow:** Database → raw SQL queries (`src/db/products.ts`) → mapping layer (`src/data/products.ts`) → React components
+- **Static Generation:** Product routes use `generateStaticParams` for SSG with DB-sourced slugs
+- **Product Card Navigation:** Wrapping with `<Link>` enables product detail page traversal
