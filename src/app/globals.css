@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #fcfbf9;
+    --bg-secondary: #f4f1ea;
+    --bg-surface: #ffffff;
+    --text-primary: #111111;
+    --text-secondary: #666666;
+    --text-muted: #8c8c8c;
+    --accent: #8b263e; /* Rich luxury burgundy / bordeaux */
+    --accent-hover: #6d1c30;
+    --border-light: #e5e0d8;
+    --border-dark: #262626;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #0f0e0d;
+      --bg-secondary: #171615;
+      --bg-surface: #1f1e1c;
+      --text-primary: #f5f4f0;
+      --text-secondary: #b0ada6;
+      --text-muted: #807d76;
+      --accent: #a3324f;
+      --accent-hover: #b84361;
+      --border-light: #2c2a27;
+      --border-dark: #d4d0c7;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border-light: var(--border-light);
+  --color-border-dark: var(--border-dark);
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* Reusable luxury UI component utility classes */
+@layer components {
+  .atelier-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .atelier-container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  .atelier-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.875rem 2rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .atelier-btn-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .atelier-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.875rem 2rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--border-dark);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .atelier-btn-secondary:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+  }
+
+  .atelier-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding-bottom: 2px;
+  }
+
+  .atelier-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .atelier-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .atelier-card-border {
+    border: 1px solid var(--border-light);
+    transition: border-color 0.3s ease;
+  }
+
+  .atelier-card-border:hover {
+    border-color: var(--text-secondary);
+  }
+}
+
